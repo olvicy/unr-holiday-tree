@@ -813,8 +813,10 @@
       .botanical-corner.tl { width: 56px; height: 60px; }
       .botanical-corner.bl { width: 54px; height: 58px; }
       .postcard-edition { margin-left: 24px; font-size: 0.65rem; padding: 3px 9px; }
-      .postcard-signature { white-space: normal; font-size: 0.94rem; }
-      .signature-row { gap: 8px; }
+      .signature-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .hand-delivery-stamp { align-self: flex-start; transform: rotate(-4deg); margin-bottom: 2px; }
+      .signature-right { justify-content: space-between; align-items: center; gap: 10px; }
+      .postcard-signature { white-space: nowrap; font-size: clamp(0.84rem, 3.8vw, 0.98rem); }
       .actions-grid .btn-action { flex: 1 1 calc(50% - 6px); min-width: 140px; }
       .preview-modal-card { padding: 12px; }
       .preview-modal-title { font-size: 1rem; }
