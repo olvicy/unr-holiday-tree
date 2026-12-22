@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ялинка 2027: вечірка з історичним характером</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,15 +36,15 @@
         radial-gradient(circle at 50% 0%, #244C39 0%, #152E22 52%, #0D1E16 100%);
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       position: relative;
-      padding: 8px 14px 24px;
+      padding: calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
     }
 
     .audio-controls {
       position: fixed;
-      top: 10px;
-      right: 12px;
+      top: calc(10px + env(safe-area-inset-top));
+      right: calc(12px + env(safe-area-inset-right));
       z-index: 100;
       display: flex;
       gap: 6px;
@@ -173,6 +173,7 @@
       padding: 16px 18px;
       box-shadow: var(--shadow);
       position: relative;
+      min-width: 0;
     }
     .panel::after {
       content: "";
@@ -249,7 +250,7 @@
       font-weight: 700;
     }
 
-    .quiz-main-col { display: flex; flex-direction: column; justify-content: space-between; }
+    .quiz-main-col { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
     .selection-bar {
       display: flex;
       flex-wrap: wrap;
@@ -370,8 +371,8 @@
     .btn-outline:hover { background: rgba(158, 42, 71, 0.08); }
 
     /* ====== ФІНАЛЬНИЙ ЕКРАН: ГОРИЗОНТАЛЬНА ВІНТАЖНА ЛИСТІВКА (3:2) ====== */
-    #result-screen { display: none; position: relative; z-index: 1; }
-    .postcard-wrapper { max-width: 980px; margin: 0 auto 12px; }
+    #result-screen { display: none; position: relative; z-index: 1; min-width: 0; }
+    .postcard-wrapper { max-width: 980px; margin: 0 auto 12px; min-width: 0; }
 
     .postcard {
       aspect-ratio: 3 / 2;
@@ -395,6 +396,7 @@
       gap: 22px;
       align-items: stretch;
       overflow: hidden;
+      min-width: 0;
     }
 
     .botanical-corner {
@@ -431,6 +433,7 @@
       padding: 2px 4px;
       position: relative;
       min-height: 0;
+      min-width: 0;
       z-index: 2;
     }
 
@@ -531,6 +534,7 @@
       padding: 2px 6px;
       position: relative;
       min-height: 0;
+      min-width: 0;
       z-index: 2;
     }
     .postal-header {
@@ -556,6 +560,7 @@
       color: var(--accent-burgundy);
       line-height: 1.14;
       margin-bottom: 6px;
+      overflow-wrap: anywhere;
     }
     .result-vibe {
       display: inline-block;
@@ -621,6 +626,7 @@
       gap: 12px;
       padding: 10px 4px 8px 0;
       min-height: 0;
+      min-width: 0;
     }
     .result-block h3 {
       font-size: 0.88rem;
@@ -633,7 +639,7 @@
       gap: 8px;
     }
     .vintage-glyph { color: var(--accent-gold); font-size: 1.18rem; line-height: 1; }
-    .result-block p { font-family: 'Lora', serif; font-size: 15.8px; line-height: 1.46; color: var(--text-main); }
+    .result-block p { font-family: 'Lora', serif; font-size: 15.8px; line-height: 1.46; color: var(--text-main); overflow-wrap: anywhere; }
     .result-block.wish-block p { font-style: italic; font-weight: 500; font-size: 16.6px; color: #2E1F18; }
 
     .ornate-divider {
@@ -658,17 +664,20 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
     }
     .signature-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      flex-wrap: wrap;
     }
     .signature-right {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     /* Штамп «Особисто в руки» */
@@ -743,7 +752,7 @@
     .error-box { background: #FDECEC; border: 1px solid #C84B4B; color: #7D1F1F; padding: 16px; border-radius: 12px; text-align: center; }
 
     .vintage-toast {
-      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px); z-index: 200;
+      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); z-index: 200;
       max-width: min(520px, calc(100vw - 28px));
       background: linear-gradient(180deg, #FCF6ED 0%, #F4E6D2 100%);
       color: var(--text-main); border: 2px solid var(--accent-gold);
@@ -757,7 +766,7 @@
     .vintage-toast-close {
       margin-left: auto; background: transparent; border: 1px solid rgba(158, 42, 71, 0.35);
       color: var(--accent-burgundy); border-radius: 8px; padding: 3px 10px; font-size: 0.78rem;
-      font-weight: 700; cursor: pointer;
+      font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
     .preview-modal {
@@ -775,6 +784,7 @@
     .preview-modal-body {
       overflow: auto; background: #FCF6ED; border: 1px solid var(--border-vintage);
       border-radius: 12px; padding: 10px; display: flex; justify-content: center;
+      -webkit-overflow-scrolling: touch;
     }
     .preview-modal-img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 20px rgba(42, 30, 23, 0.18); }
     .preview-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
@@ -783,15 +793,31 @@
       .quiz-layout { grid-template-columns: 1fr; }
       .tree-showcase { position: static; min-height: 0; max-height: none; }
       .hero-tree-svg { min-height: 190px; max-height: 230px; }
-      .postcard { aspect-ratio: auto; grid-template-columns: 1fr; gap: 18px; padding: 20px 16px; }
+      .postcard { aspect-ratio: auto; grid-template-columns: 1fr; gap: 14px; padding: 18px 14px; }
       .postcard-divider { width: 100%; height: 2px; }
-      .sticker-img { transform: none; max-height: 290px; }
+      .sticker-stage { padding: 4px 0 8px; }
+      .sticker-img { transform: none; max-height: 260px; }
+      .ground-shadow { bottom: 2px; width: 132px; height: 14px; }
+      .postcard-copy { padding: 4px 0; }
       .postcard-footer { padding-right: 0; }
+      .postcard-subtitle { white-space: normal; letter-spacing: 0.4px; }
     }
     @media (max-width: 640px) {
+      body { padding-top: calc(44px + env(safe-area-inset-top)); }
+      .audio-controls { top: calc(6px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
+      .audio-btn { padding: 4px 8px; font-size: 0.68rem; }
+      .panel { padding: 12px 10px; border-radius: 16px; }
       .traits-grid { grid-template-columns: 1fr; }
-      .postal-header { flex-direction: column-reverse; align-items: stretch; }
-      .postal-mark-group { align-self: flex-end; }
+      .postal-header { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+      .postal-mark-group { align-self: flex-end; transform: scale(0.84); transform-origin: top right; }
+      .botanical-corner.tl { width: 56px; height: 60px; }
+      .botanical-corner.bl { width: 54px; height: 58px; }
+      .postcard-edition { margin-left: 24px; font-size: 0.65rem; padding: 3px 9px; }
+      .postcard-signature { white-space: normal; font-size: 0.94rem; }
+      .signature-row { gap: 8px; }
+      .actions-grid .btn-action { flex: 1 1 calc(50% - 6px); min-width: 140px; }
+      .preview-modal-card { padding: 12px; }
+      .preview-modal-title { font-size: 1rem; }
     }
   </style>
 </head>
@@ -896,45 +922,35 @@
 
                 <ellipse cx="42" cy="54" rx="34" ry="5.5" fill="#0B1B14" opacity="0.52"/>
 
-                <!-- Зовнішній, середній і внутрішній шари колючок -->
                 <g id="hedgehog-spikes-back" fill="#52331E" stroke="#2D1A0E" stroke-width="0.85" stroke-linejoin="round"></g>
                 <g id="hedgehog-spikes-mid" fill="#7C5234" stroke="#3D2618" stroke-width="0.7" stroke-linejoin="round"></g>
                 <g id="hedgehog-spikes-front" fill="#A9774F" stroke="#3D2618" stroke-width="0.65" stroke-linejoin="round"></g>
 
-                <!-- Базовий колючий купол -->
                 <path
                   d="M13,49 C10,28 23,14 43,14 C57,14 66,24 68,39 L65,50 L16,51 Z"
                   fill="#6E472B" stroke="#3D2618" stroke-width="1.1" stroke-linejoin="round"
                 />
 
-                <!-- Внутрішні колючки-штрихи (обрізані по формі купола) -->
                 <g id="hedgehog-spikes-inner" clip-path="url(#hedgehog-dome-clip)"></g>
 
-                <!-- Коротша, кругліша мордочка -->
                 <path
                   d="M54,51 C55,41 61,37 67,38 C73,39 77,43 79,48 C80,50 78,52 74,52 L55,52 Z"
                   fill="#E8C29C" stroke="#4E3107" stroke-width="1.15" stroke-linejoin="round"
                 />
 
-                <!-- Вушко -->
                 <circle cx="61" cy="38" r="4.8" fill="#D5A379" stroke="#4E3107" stroke-width="1.1"/>
                 <circle cx="61.4" cy="38.4" r="2.1" fill="#E8998A"/>
 
-                <!-- Щічка -->
                 <ellipse cx="68" cy="46" rx="3.6" ry="2.2" fill="#E59A8B" opacity="0.62"/>
 
-                <!-- Око -->
                 <circle cx="66.5" cy="42.5" r="2.8" fill="#231710"/>
                 <circle cx="65.7" cy="41.7" r="0.95" fill="#FFFFFF"/>
 
-                <!-- Носик -->
                 <ellipse cx="79" cy="49" rx="2.7" ry="2.1" fill="#231710"/>
                 <circle cx="78.3" cy="48.3" r="0.75" fill="#FFFFFF"/>
 
-                <!-- Усмішка -->
                 <path d="M71,49.8 Q74,51.4 76.8,50" fill="none" stroke="#4E3107" stroke-width="1.15" stroke-linecap="round"/>
 
-                <!-- Лапки -->
                 <ellipse cx="32" cy="52.5" rx="6.6" ry="3" fill="#C9966B" stroke="#4E3107" stroke-width="1.1"/>
                 <ellipse cx="62" cy="52.5" rx="6" ry="2.9" fill="#C9966B" stroke="#4E3107" stroke-width="1.1"/>
               </g>
@@ -964,7 +980,6 @@
       <section id="result-screen">
         <div class="postcard-wrapper">
           <article class="postcard" id="postcard-capture">
-            <!-- Верхня ліва гілка з шишкою вздовж вертикального краю -->
             <svg class="botanical-corner tl" viewBox="0 0 110 116" fill="none" aria-hidden="true">
               <path d="M12 106 Q20 62 56 16" stroke="#2D6A4F" stroke-width="2.8" stroke-linecap="round"/>
               <path d="M22 72 Q12 52 24 34 Q36 52 22 72Z" fill="#1C4532"/>
@@ -980,7 +995,6 @@
               <circle cx="41" cy="71" r="3.6" fill="#7D1F37"/>
             </svg>
 
-            <!-- Нижня ліва гілка, підігнана під внутрішній край -->
             <svg class="botanical-corner bl" viewBox="0 0 110 110" fill="none" aria-hidden="true">
               <path d="M12 10 Q18 58 64 96" stroke="#2D6A4F" stroke-width="2.7" stroke-linecap="round"/>
               <path d="M22 44 Q10 56 16 72 Q28 60 22 44Z" fill="#1C4532"/>
@@ -991,7 +1005,6 @@
               <circle cx="41" cy="93" r="3.4" fill="#7D1F37"/>
             </svg>
 
-            <!-- Ліва половина -->
             <div class="postcard-left">
               <div class="postcard-edition">Святковий випуск</div>
 
@@ -1021,7 +1034,6 @@
 
             <div class="postcard-divider" aria-hidden="true"></div>
 
-            <!-- Права половина -->
             <div class="postcard-right">
               <div class="postal-header">
                 <div class="postal-identity">
@@ -1039,7 +1051,6 @@
                     <path d="M8,8 H16 A4,4 0 0,0 24,8 H32 A4,4 0 0,0 40,8 H48 A4,4 0 0,0 56,8 H64 A4,4 0 0,0 72,8 V16 A4,4 0 0,0 72,24 V32 A4,4 0 0,0 72,40 V48 A4,4 0 0,0 72,56 V64 A4,4 0 0,0 72,72 V80 A4,4 0 0,0 72,88 V92 H64 A4,4 0 0,0 56,92 H48 A4,4 0 0,0 40,92 H32 A4,4 0 0,0 24,92 H16 A4,4 0 0,0 8,92 V88 A4,4 0 0,0 8,80 V72 A4,4 0 0,0 8,64 V56 A4,4 0 0,0 8,48 V40 A4,4 0 0,0 8,32 V24 A4,4 0 0,0 8,16 Z" fill="#1C4532" stroke="#C89B3C" stroke-width="1.5"/>
                     <rect x="14" y="14" width="52" height="72" rx="2" fill="none" stroke="#F3D999" stroke-width="1.2"/>
                     <text x="40" y="25" text-anchor="middle" fill="#FFF3C4" font-size="6.8" font-weight="700" letter-spacing="0.1" font-family="Montserrat, sans-serif">ПОШТА УНР</text>
-                    <!-- Зірка -->
                     <g transform="translate(40, 50)">
                       <polygon
                         points="
@@ -1183,6 +1194,10 @@
     let musicEnabled = false;
     let musicTimer = null;
     let noteIndex = 0;
+
+    function isIosWebKit() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    }
 
     function getAudioCtx() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1429,19 +1444,31 @@
     async function downloadSticker() {
       if (!currentWinner || !currentWinner.image_url) return;
       const url = currentWinner.image_url.trim();
+      const fileName = `sticker_${currentWinner.id}.png`;
+
       try {
         const res = await fetch(url);
         const blob = await res.blob();
+        const file = new File([blob], fileName, { type: blob.type || 'image/png' });
+
+        if (isIosWebKit() && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: `Стикер: ${currentWinner.name}` });
+          showToast('Стикер передано у меню збереження.');
+          return;
+        }
+
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = blobUrl;
-        a.download = `sticker_${currentWinner.id}.png`;
+        a.download = fileName;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        URL.revokeObjectURL(blobUrl);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
       } catch (e) {
-        window.open(url, '_blank');
+        if (e && e.name === 'AbortError') return;
+        openPreviewModal(url);
+        showToast('На iPhone утримуйте стикер, щоб зберегти його в Фото.', 5200);
       }
     }
 
@@ -1470,17 +1497,36 @@
       if (e.target.id === 'preview-modal') closePreviewModal();
     });
 
-    document.getElementById('preview-confirm-download-btn')?.addEventListener('click', () => {
+    document.getElementById('preview-confirm-download-btn')?.addEventListener('click', async () => {
       if (!pendingCardDataUrl) return;
+      const fileName = `lystivka_${currentWinner ? currentWinner.id : '2027'}.png`;
+
+      try {
+        if (isIosWebKit() && pendingCardDataUrl.startsWith('data:') && navigator.canShare) {
+          const res = await fetch(pendingCardDataUrl);
+          const blob = await res.blob();
+          const file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'Новорічна листівка 2027' });
+            showToast('Листівку передано у меню збереження.');
+            closePreviewModal();
+            return;
+          }
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+
       const link = document.createElement('a');
-      link.download = `lystivka_${currentWinner ? currentWinner.id : '2027'}.png`;
+      link.download = fileName;
       link.href = pendingCardDataUrl;
       link.click();
-      showToast('Листівку збережено у форматі PNG.');
-      closePreviewModal();
+      showToast(isIosWebKit()
+        ? 'Якщо завантаження не почалося, утримуйте листівку вище → Зберегти в Фото.'
+        : 'Листівку збережено у форматі PNG.');
+      if (!isIosWebKit()) closePreviewModal();
     });
 
-    // ====== ЧИСТИЙ CANVAS-ЕКСПОРТ З УСІМА SVG-ДЕКОРАМИ ТА ТІНЯМИ ======
     function svgToImage(svgEl, width, height) {
       return new Promise((resolve) => {
         if (!svgEl) return resolve(null);
@@ -1492,7 +1538,7 @@
         const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const img = new Image();
-        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onload = () => { setTimeout(() => URL.revokeObjectURL(url), 1000); resolve(img); };
         img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
         img.src = url;
       });
@@ -1550,7 +1596,6 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
 
-      // 1. Базовий фон пергаменту
       ctx.save();
       drawRoundRect(ctx, 1, 1, w - 2, h - 2, 14);
       ctx.clip();
@@ -1565,14 +1610,12 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Внутрішня віньєтка
       const vigGrad = ctx.createRadialGradient(w / 2, h / 2, 260, w / 2, h / 2, 580);
       vigGrad.addColorStop(0, 'rgba(111, 75, 16, 0)');
       vigGrad.addColorStop(1, 'rgba(111, 75, 16, 0.14)');
       ctx.fillStyle = vigGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Внутрішні рамки (кремова і бордова)
       ctx.strokeStyle = '#FCF6ED';
       ctx.lineWidth = 10;
       drawRoundRect(ctx, 4, 4, w - 8, h - 8, 12);
@@ -1584,13 +1627,11 @@
       ctx.stroke();
       ctx.restore();
 
-      // Зовнішня золота рамка
       ctx.strokeStyle = '#C89B3C';
       ctx.lineWidth = 2;
       drawRoundRect(ctx, 1, 1, w - 2, h - 2, 14);
       ctx.stroke();
 
-      // Завантажуємо всі декоративні SVG як зображення
       const [branchTL, branchBL, backdropImg, dividerOrnImg, stampImg, sealImg] = await Promise.all([
         svgToImage(card.querySelector('.botanical-corner.tl'), 78, 82),
         svgToImage(card.querySelector('.botanical-corner.bl'), 74, 78),
@@ -1600,11 +1641,9 @@
         svgToImage(card.querySelector('.wax-seal-svg'), 44, 44)
       ]);
 
-      // 2. Ботанічні гілки у лівих кутах
       if (branchTL) ctx.drawImage(branchTL, 6, 6, 78, 82);
       if (branchBL) ctx.drawImage(branchBL, 8, h - 8 - 78, 74, 78);
 
-      // 3. Вертикальний роздільник
       const divX = 436;
       const divGrad = ctx.createLinearGradient(0, 22, 0, h - 20);
       divGrad.addColorStop(0, 'rgba(200,155,60,0)');
@@ -1615,7 +1654,6 @@
       ctx.fillStyle = divGrad;
       ctx.fillRect(divX, 22, 2, h - 42);
 
-      // 4. ЛІВА ПОЛОВИНА: сяйво, зірки, тінь, портрет, підпис
       const leftCenterX = 222;
       const glowGrad = ctx.createRadialGradient(leftCenterX, 290, 10, leftCenterX, 290, 180);
       glowGrad.addColorStop(0, 'rgba(243, 217, 153, 0.36)');
@@ -1628,8 +1666,6 @@
 
       if (backdropImg) ctx.drawImage(backdropImg, 36, 70, 372, 480);
 
-      
-      // Портрет діяча
       let corsWarning = false;
       const domImg = card.querySelector('.sticker-img');
       if (domImg && domImg.src) {
@@ -1647,11 +1683,10 @@
           const dw = portraitImg.naturalWidth * ratio;
           const dh = portraitImg.naturalHeight * ratio;
           const footY = 594;
-          const overlapPx = 22; // опускаємо стикер ще нижче, ближче до тіні
+          const overlapPx = 22;
           const drawX = leftCenterX - dw / 2;
           const drawY = footY - dh + overlapPx;
 
-          // 1. М'яка тінь за фігуркою
           ctx.save();
           ctx.translate(leftCenterX + 18, drawY + dh * 0.56);
           ctx.scale(0.66, 1.15);
@@ -1665,7 +1700,6 @@
           ctx.fill();
           ctx.restore();
 
-          // 2. Контактна тінь — чітко під черевиками, вище лінії «З Новим 2027 роком!»
           const shadowY = 584;
           ctx.save();
           ctx.translate(leftCenterX + 2, shadowY);
@@ -1680,15 +1714,13 @@
           ctx.fill();
           ctx.restore();
 
-          // 3. Сам портрет
-          ctx.drawImage(portraitImg, drawX, drawY, dw, dh);      
+          ctx.drawImage(portraitImg, drawX, drawY, dw, dh);
         } catch (e) {
           corsWarning = true;
           console.warn('CORS не дозволив завантажити портрет у canvas:', e);
         }
       }
 
-      // Плашка «Святковий випуск» (підтягнута ліворуч)
       ctx.save();
       ctx.translate(148, 46);
       ctx.rotate(-6 * Math.PI / 180);
@@ -1716,7 +1748,6 @@
       ctx.fillText('СВЯТКОВИЙ ВИПУСК', 0, 1);
       ctx.restore();
 
-      // Підпис «З Новим 2027 роком!»
       ctx.strokeStyle = 'rgba(200, 155, 60, 0.72)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -1729,22 +1760,18 @@
       ctx.textBaseline = 'alphabetic';
       ctx.fillText('З Новим 2027 роком!', leftCenterX, 622);
 
-      // 5. ПРАВА ПОЛОВИНА
       const rx = 468;
       const rw = 480;
 
-      // Підзаголовок
       ctx.textAlign = 'left';
       ctx.fillStyle = '#1C4532';
       ctx.font = '700 10.8px Montserrat, sans-serif';
       ctx.fillText('ТВІЙ ІСТОРИЧНИЙ ДРУГ • НОВИЙ 2027 РІК', rx, 40);
 
-      // Ім'я
       ctx.fillStyle = '#9E2A47';
       ctx.font = '700 29px Lora, serif';
       const afterNameY = wrapCanvasText(ctx, currentWinner?.name || '', rx, 76, 305, 34);
 
-      // Вайб з підкресленням
       const vibeText = currentWinner?.vibe || '';
       ctx.fillStyle = '#1C4532';
       ctx.font = 'italic 500 15.5px Lora, serif';
@@ -1757,7 +1784,6 @@
       ctx.lineTo(rx + Math.min(vibeW, 305), afterNameY + 9);
       ctx.stroke();
 
-      // Поштовий штемпель «НОВОрічна ПОШТА 2027»
       ctx.save();
       ctx.translate(822, 69);
       ctx.rotate(-12 * Math.PI / 180);
@@ -1787,7 +1813,6 @@
       ctx.fillText('2027', 0, 19);
       ctx.restore();
 
-      // Марка «ПОШТА УНР»
       if (stampImg) {
         ctx.save();
         ctx.translate(908, 82);
@@ -1799,7 +1824,6 @@
         ctx.restore();
       }
 
-      // Блок «Чому ви були б друзями?»
       ctx.textAlign = 'left';
       ctx.fillStyle = '#C89B3C';
       ctx.font = '700 17px serif';
@@ -1812,7 +1836,6 @@
       ctx.font = '500 15.8px Lora, serif';
       const afterFriendY = wrapCanvasText(ctx, currentWinner?.friendship || '', rx, 270, rw - 6, 23.5);
 
-      // Орнаментальний роздільник
       const ornateY = Math.max(afterFriendY + 20, 344);
       const oGradL = ctx.createLinearGradient(rx, 0, rx + rw / 2 - 20, 0);
       oGradL.addColorStop(0, 'rgba(200,155,60,0)');
@@ -1830,7 +1853,6 @@
 
       if (dividerOrnImg) ctx.drawImage(dividerOrnImg, rx + rw / 2 - 13, ornateY - 8, 26, 16);
 
-      // Блок «Новорічне побажання для тебе»
       const wishTitleY = ornateY + 38;
       ctx.fillStyle = '#C89B3C';
       ctx.font = '700 18px serif';
@@ -1843,7 +1865,6 @@
       ctx.font = 'italic 500 16.6px Lora, serif';
       wrapCanvasText(ctx, currentWinner?.wish || '', rx, wishTitleY + 26, rw - 6, 25);
 
-      // Штамп «Особисто в руки»
       ctx.save();
       ctx.translate(rx + 66, 566);
       ctx.rotate(-7 * Math.PI / 180);
@@ -1862,7 +1883,6 @@
       ctx.fillText('Особисто в руки', 0, 1);
       ctx.restore();
 
-      // Підпис та сургучна печатка
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#9E2A47';
@@ -1878,7 +1898,6 @@
         ctx.restore();
       }
 
-      // Нижній колонтитул листівки
       ctx.setLineDash([4, 4]);
       ctx.strokeStyle = 'rgba(95, 78, 67, 0.35)';
       ctx.lineWidth = 1;
@@ -1963,7 +1982,6 @@
         return node;
       };
 
-      // Верхівки-тримачі для кульок #ornament-1 .. #ornament-5
       for (let i = 1; i <= 5; i++) {
         const orn = document.getElementById(`ornament-${i}`);
         if (!orn || orn.parentNode?.querySelector(`.ornament-cap[data-for="${i}"]`)) continue;
@@ -1985,7 +2003,6 @@
         orn.parentNode.insertBefore(cap, orn);
       }
 
-      // Колючки для їжачка (три шари: темніший фон + густіший передній)
       const backSpikes = document.getElementById('hedgehog-spikes-back');
       const midSpikes = document.getElementById('hedgehog-spikes-mid');
       const frontSpikes = document.getElementById('hedgehog-spikes-front');
